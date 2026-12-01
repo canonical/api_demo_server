@@ -38,7 +38,7 @@ jobs:
     needs: [prepare]
     strategy:
       matrix: ${{ fromJSON(needs.prepare.outputs.build-matrix) }}
-    uses: canonical/oci-factory/.github/workflows/Build-Rock.yaml@4529d0142ed329fbf59deb7e88434f3200439d4f
+    uses: canonical/oci-factory/.github/workflows/Build-Rock.yaml@4f112a090d0de5c1b6acd072e4ab53353fb50977
     with:
       rock-repo: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
       rock-repo-commit: ${{ github.head_ref || github.ref_name }}
@@ -54,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.prepare.outputs.build-matrix) }}
-    uses: canonical/oci-factory/.github/workflows/Test-Rock.yaml@4529d0142ed329fbf59deb7e88434f3200439d4f
+    uses: canonical/oci-factory/.github/workflows/Test-Rock.yaml@4f112a090d0de5c1b6acd072e4ab53353fb50977
     with:
       oci-archive-name: ${{ matrix.artifact-name }}
 
@@ -98,7 +98,7 @@ jobs:
       packages: write
     steps:
       - name: Upload Rock to GHCR
-        uses: canonical/oci-factory/.github/actions/upload-rock@4529d0142ed329fbf59deb7e88434f3200439d4f
+        uses: canonical/oci-factory/.github/actions/upload-rock@4f112a090d0de5c1b6acd072e4ab53353fb50977
         with:
           artifact_name: ${{ matrix.artifact-name }}
           tags: ${{ matrix.tag }}
