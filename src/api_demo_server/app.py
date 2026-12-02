@@ -79,6 +79,17 @@ def get_all_names():
     return {"names": dict(PSQL_DB.all_names(db_name=DB_NAME, table_name="names"))}
 
 
+@app.get("/announcements")
+def get_announcements():
+    return {
+        "announcements": [
+            {"id": id_, "title": title, "created_at": created_at}
+            for id_, title, created_at in PSQL_DB.all_announcements(db_name=DB_NAME)
+        ]
+    }
+
+
+
 @app.get("/error")
 def cause_error():
     """Intentionally cause a ZeroDivisionError to test logging and prometheus metrics."""

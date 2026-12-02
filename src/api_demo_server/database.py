@@ -1,3 +1,4 @@
+from datetime import datetime
 import logging
 import os
 
@@ -113,4 +114,11 @@ class DataBase:
         self.create_table(db_name, table_name)
         with self._require_connection().cursor() as cursor:
             cursor.execute(sql.SQL("SELECT * FROM {}").format(sql.Identifier(table_name)))
+            return cursor.fetchall()
+
+    def all_announcements(self, db_name: str) -> list[tuple[int, str, datetime]]:
+        if not self.can_connect:
+            self.connect_to_db(db_name)
+        with self._require_connection().cursor() as cursor:
+            cursor.execute("SELECT id, title, created_at FROM announcements ORDER BY id;")
             return cursor.fetchall()
