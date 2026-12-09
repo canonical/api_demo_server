@@ -43,6 +43,7 @@ updates:
           - "ruff"
           - "ty"
           - "pip-audit"
+          - "zizmor"
       # Everything else, minor + patch only. A runtime MAJOR falls through
       # to its own ungrouped PR so it never silently rides a patch bundle.
       runtime:
