@@ -1,6 +1,6 @@
 [project]
 name = "api_demo_server"
-version = "3.0.0"
+version = "3.0.1"
 description = "FastAPI demo server"
 authors = [
     { name = "The Charm Tech team at Canonical Ltd." },
